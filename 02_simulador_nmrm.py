@@ -168,7 +168,7 @@ PREFIXO_WIDGET = "w_"
 # Formatador de coordenada do MousePosition (JavaScript, roda no navegador).
 _FORMATADOR_COORD = "function(n){return L.Util.formatNum(n, 5) + '°';};"
 
-st.set_page_config(page_title="Simulador NMRM — Caravelas (BA)",
+st.set_page_config(page_title="Simulador de NMRM - Caravelas (BA)",
                    page_icon="🌊", layout="wide",
                    initial_sidebar_state="collapsed")
 
@@ -951,7 +951,7 @@ def _controles(p: str) -> dict:
                     if v <= CONFIG_UI["nmrm_max_manual"]]
         st.pills("Atalhos", _atalhos, format_func=_fmt_m, key=ch_atalho,
                  on_change=_aplicar_atalho, label_visibility="collapsed")
-        rotulo_cen = f"Manual +{nmrm:.2f} m"
+        rotulo_cen = f"Manual +{_br(nmrm, 2)} m"
 
         if nmrm > CONFIG_UI["nmrm_aviso_extrapolacao"]:
             st.warning(
@@ -975,7 +975,7 @@ def _controles(p: str) -> dict:
             label_visibility="collapsed")
         nmrm = float(nmrm if nmrm is not None else 1.0)
         _numero_grande(nmrm)
-        rotulo_cen = f"Sensibilidade espacial +{nmrm:.1f} m"
+        rotulo_cen = f"Sensibilidade espacial +{_br(nmrm, 1)} m"
 
     else:   # Cenário IPCC AR6
         nome_cen = st.selectbox(

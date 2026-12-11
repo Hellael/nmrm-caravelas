@@ -1,4 +1,4 @@
-# Projeto NMRM Caravelas — Ecossistemas Marinhos Costeiros / UERJ-FAOC-DOB
+# Simulador de NMRM - Caravelas (BA) — Ecossistemas Marinhos Costeiros / UERJ-FAOC-DOB
 # Pisos de versao (nao versoes exatas): o Python do Streamlit Community Cloud
 # pode nao ter wheel para a versao mais recente de cada pacote.
 streamlit>=1.49

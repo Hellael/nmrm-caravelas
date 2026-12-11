@@ -1,6 +1,6 @@
 # A lógica por trás do simulador de NMRM — Caravelas (BA)
 
-**Projeto 26.09** · Ecossistemas Marinhos Costeiros — UERJ / FAOC / DOB
+Ecossistemas Marinhos Costeiros — UERJ / FAOC / DOB
 Documento de apoio à apresentação · escrito na v1.2 (setembro de 2026) e revisado em 26/10/2026 para a v3.2
 
 ---

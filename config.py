@@ -1,5 +1,5 @@
 """
-config.py — Configuração central do projeto NMRM Caravelas
+config.py — Configuração central do Simulador de NMRM - Caravelas (BA)
 Projeto: Ecossistemas Marinhos Costeiros / UERJ-FAOC-DOB
 
 Único lugar do repositório onde caminhos e recorte da área de estudo são

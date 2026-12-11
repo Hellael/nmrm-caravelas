@@ -472,7 +472,7 @@ def mascara_inundacao(dem: np.ndarray,
     (ver FAQ do runcell: "why do some inland areas appear flooded?").
 
     Conectividade via `scipy.ndimage.label`, mesma lógica usada na detecção
-    de núcleos de corrente do Proj 26.05.
+    de núcleos de corrente em outro projeto do autor.
 
     `mascara_agua`: máscara binária (1=água) exportada por
     `01_mapa_elevacao.py`, na mesma grade do `dem`. É a fonte de água

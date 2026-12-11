@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-09_limite_turma.py — Projeto 26.09 (simulador NMRM Caravelas)
+09_limite_turma.py — Simulador de NMRM - Caravelas (BA)
 
 Converte o shapefile da ÁREA DE ESTUDO DA TURMA, desenhado à mão no QGIS,
 para `dados_web/limite_turma.geojson` — o arquivo que o app lê e que o modo

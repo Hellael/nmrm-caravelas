@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-07_mare_tpxo.py — Projeto 26.09 (simulador NMRM Caravelas)
+07_mare_tpxo.py — Simulador de NMRM - Caravelas (BA)
 
 Extrai as constantes harmônicas do TPXO9-atlas v5 num ponto ao largo da barra
 de Caravelas (BA) e converte em níveis de maré acima do nível médio do mar.

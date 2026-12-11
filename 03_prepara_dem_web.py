@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-03_prepara_dem_web.py — Projeto 26.09 (NMRM Caravelas)
+03_prepara_dem_web.py — Simulador de NMRM - Caravelas (BA)
 
 Gera a versao leve dos dados para publicacao do simulador na web,
 MANTENDO a resolucao original de 30 m.
@@ -450,7 +450,7 @@ def etapa_6_conferir(dem_cm, limiar, valido_r, area_px_km2):
 
 def main():
     print("=" * 70)
-    print(" 03_prepara_dem_web.py — Projeto 26.09 (NMRM Caravelas)")
+    print(" 03_prepara_dem_web.py — Simulador de NMRM - Caravelas (BA)")
     print(" Versao leve para deploy — resolucao original de 30 m preservada")
     print("=" * 70)
 
@@ -502,7 +502,7 @@ def main():
     # --- Metadados ---
     total_mb = mb_dem + mb_agua + mb_limiar
     meta = {
-        "projeto": "26.09 — Simulador NMRM Caravelas",
+        "projeto": "Simulador de NMRM - Caravelas (BA)",
         "gerado_em": time.strftime("%Y-%m-%d %H:%M:%S"),
         "resolucao_m": [float(res[0]), float(res[1])],
         "crs": str(perfil["crs"]),
@@ -529,7 +529,7 @@ def main():
     # --- Licenca dos dados ---
     with open(dir_saida / "LICENSE.txt", "w", encoding="utf-8") as f:
         f.write(
-            "DADOS DERIVADOS — Projeto 26.09 (NMRM Caravelas)\n"
+            "DADOS DERIVADOS — Simulador de NMRM - Caravelas (BA)\n"
             "=================================================\n\n"
             "Fonte: FABDEM V1-2 (Forest And Buildings removed Copernicus DEM)\n"
             "Hawker, L., Uhe, P., Paulo, L., Sosa, J., Savage, J., Sampson, C.,\n"

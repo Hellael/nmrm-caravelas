@@ -1,4 +1,4 @@
-# CLAUDE.md — Projeto NMRM Caravelas
+# CLAUDE.md — Simulador de NMRM - Caravelas (BA)
 
 > Arquivo lido automaticamente pelo Claude Code no início de cada sessão.
 > Mantenha-o atualizado: é a memória do projeto entre sessões.
@@ -49,7 +49,8 @@ nmrm-caravelas/
 │   ├── fonte_dados.py         # resolve modo local x web; leitura tolerante; guarda de saturação do limiar
 │   ├── mapa_web.py            # camadas do mapa interativo (overlays, isolinhas, camadas da turma)
 │   ├── correntes.py           # camada de correntes oceânicas (overlay de rapidez, setas, leitura no clique)
-│   └── cobertura.py           # legenda MapBiomas Col. 11 + leitura do recorte
+│   ├── cobertura.py           # legenda MapBiomas Col. 11 + leitura do recorte
+│   └── paleo.py               # paleoambiente: comparação por estágio, tabela e figura
 ├── 01_mapa_elevacao.py        # mosaico/recorte/reprojeção FABDEM + mapa base
 ├── 02_simulador_nmrm.py       # interface Streamlit sobre slr_core (modos Turma/Livre)
 ├── 03_prepara_dem_web.py      # dados leves + limiar de conexão pré-computado (dados_web/)
@@ -59,6 +60,7 @@ nmrm-caravelas/
 ├── 07_mare_tpxo.py            # proveniência da maré TPXO9-atlas v5 (roda FORA deste repo)
 ├── 08_prepara_camadas_turma.py  # regenera ucs_turma.geojson a partir do CNUC bruto e compara
 ├── 09_limite_turma.py         # converte o shapefile da área de estudo -> limite_turma.geojson
+├── 10_paleolinhas.py          # shapefiles dos 7 estágios (Andrade et al. 2003) -> paleolinhas_turma.geojson
 ├── 11_baixa_correntes.py      # baixa uo/vo mensais do CMEMS GLORYS12 (10 anos) -> NMRM_DIR_DADOS/correntes/ (exige login CMEMS)
 ├── 12_prepara_correntes.py    # climatologia + trimestres JFM/AMJ/JAS/OND -> dados_web/correntes_caravelas.npz
 ├── teste_sintetico_correntes.py  # valida 12 com NetCDF falso; grava só em saidas/, NUNCA em dados_web/
@@ -66,17 +68,23 @@ nmrm-caravelas/
 ├── histograma_cauda_costeira.py  # [diagnóstico] histograma fino da cauda inferior de cota
 ├── teste_sintetico.py         # valida o pipeline sem FABDEM; grava o MDE sintético em saidas/, NUNCA em processado/
 ├── docs/
+│   ├── documentacao_basica.md         # conceito e construção do app (ponto de partida do relatório)
+│   ├── documentacao_tecnica.docx        # referência técnica: o que é, como usar e os dados (16/11/2026)
 │   ├── logica_da_ferramenta.md        # como a ferramenta raciocina, ponta a ponta
 │   ├── diagnostico_zeros.md           # investigação dos 0,0 m suspeitos no FABDEM
-│   └── validacao_mapbiomas_laudo.md   # validação da cobertura contra o laudo
-├── dados_web/                 # dados leves VERSIONADOS (~2,3 MB) — o que o app publicado lê
+│   ├── validacao_mapbiomas_laudo.md   # validação da cobertura contra o laudo
+│   └── validacao_georref_fig9.png, validacao_paleolinhas_estagios.png   # validação do paleoambiente
+├── dados_web/                 # dados leves VERSIONADOS (~5,6 MB) — o que o app publicado lê
 │   ├── dem_30m_web.tif, mascara_agua_web.tif, limiar_conexao_web.tif, cobertura_web.tif
 │   ├── metadados_web.json     # diagnóstico do recorte e proveniência dos dados leves
 │   ├── mare_caravelas_tpxo9v5.json    # produto do 07 (constituintes e datums de maré)
 │   ├── ucs_turma.geojson      # 3 UCs da turma (CNUC 07/2026) — reproduzível pelo 08
 │   ├── isobatas_turma.geojson # isóbatas 20–500 m (CPRM/ANP 2013) — filtragem NÃO reprodutível
 │   ├── limite_turma.geojson   # área de estudo da turma (produto do 09) — camada E geometria do recorte
-│   └── fonte_limite_turma/    # shapefile de origem da área de estudo (QGIS) — VERSIONADO
+│   ├── paleolinhas_turma.geojson  # terra emersa nos 7 estágios (produto do 10)
+│   ├── correntes_caravelas.npz    # climatologia + trimestres das correntes (produto do 12)
+│   ├── fonte_limite_turma/    # shapefile de origem da área de estudo (QGIS) — VERSIONADO
+│   ├── fonte_paleolinhas/     # shapefiles dos estágios + figuras e .points do georreferenciamento — VERSIONADO
 │   └── LICENSE.txt
 ├── dados/                     # SÓ existe se NMRM_DIR_DADOS não estiver definida (nesta máquina: vazia/ausente)
 └── saidas/                    # PNG, GeoTIFF, CSV com carimbo de data (NÃO versionar; faxina periódica)
@@ -587,6 +595,25 @@ não usar; o `04` alinha à grade e usa a legenda oficial conferida.
       (maré, AR6 rotulado como global, tarja) e `docs/documentacao_basica.md` criado.
       Números de referência: a +2,00 m o recorte dá 24,04 km² com área mínima 0 ha e
       23,02 km² com 1 ha (o 23,02 citado acima vem do padrão antigo de 1 ha).
+- [x] **Revisão para a versão definitiva** (16/11/2026) — repositório conferido contra o
+      `origin/main` (idêntico à tag v3.2); `pyflakes` e compilação limpos; as cinco páginas
+      abrem sem exceção em modo web com as versões atuais das dependências (Streamlit 1.67);
+      nenhum segredo nem caminho pessoal versionado. Mudanças só de documentação: a árvore do
+      §2 passou a listar `10_paleolinhas.py`, `src/paleo.py`, os documentos novos e os
+      produtos de paleoambiente e correntes; o aviso do README sobre as figuras de Andrade
+      et al. (2003) foi fechado com a licença declarada pela revista (CC BY-NC até jul/2015).
+      Nenhum código nem dado foi alterado.
+- [x] **Revisão de segurança e usabilidade para publicação** (11/12/2026) — histórico
+      inteiro do git varrido (sem segredo, senha, token nem caminho pessoal); login do
+      CMEMS fica em `~/.copernicusmarine`, fora do repo; no modo web não há entrada de
+      texto nem upload, e o HTML montado com `unsafe_allow_html` só usa constantes
+      internas. As cinco páginas e a figura sob demanda conferidas no navegador em modo
+      web, sem erro no servidor. Mudanças: `devcontainer.json` deixou de desligar CORS e
+      XSRF; `.streamlit/config.toml` ganhou `toolbarMode = "minimal"` e
+      `gatherUsageStats = false`; o rótulo do cenário Manual/Turma passou a usar vírgula
+      decimal, como o resto da interface. Observação: a página padrão responde só em `/`
+      (o Streamlit ignora `url_path` da página `default=True`), então `/simulador` dá
+      "Page not found" — divulgar o endereço raiz.
 - [ ] Imagem de satélite de fundo (`contextily`, reprojeção para WebMercator).
 - [ ] Solicitação ao BNDO e integração da maré com constante de marégrafo.
       Passo intermediário dado em 22/09/2026: `NIVEIS_MARE` passou a vir do

@@ -1,6 +1,6 @@
-# Documentação básica — Simulador de exposição ao NMRM, Caravelas (BA)
+# Documentação básica — Simulador de NMRM - Caravelas (BA)
 
-**Projeto 26.09** · Ecossistemas Marinhos Costeiros — UERJ / FAOC / DOB (Prof. Filipe Chaves) · semestre 2026.2
+Ecossistemas Marinhos Costeiros — UERJ / FAOC / DOB (Prof. Filipe Chaves) · semestre 2026.2
 Versão do app descrita aqui: **v3.2** (26/10/2026)
 
 Este documento é o ponto de partida para escrever o relatório da turma. Explica

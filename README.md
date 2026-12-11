@@ -1,7 +1,7 @@
-# Simulador de exposição ao NMRM — Caravelas (BA)
+# Simulador de NMRM - Caravelas (BA)
 
 Disciplina **Ecossistemas Marinhos Costeiros** — UERJ / FAOC / DOB
-(Prof. Filipe Chaves), semestre 2026.2 · Projeto 26.09 · versão **v3.2**.
+(Prof. Filipe Chaves), semestre 2026.2 · versão **v3.2**.
 
 **Pergunta do semestre:** como a elevação do Nível Médio Relativo do Mar
 (NMRM) poderá reorganizar os ecossistemas costeiros da planície de Caravelas,
@@ -9,7 +9,9 @@ extremo sul da Bahia, e quais consequências ecológicas e sociais emergem
 dessa transformação?
 
 > Para entender o conceito do trabalho e como o app foi construído, comece por
-> [`docs/documentacao_basica.md`](docs/documentacao_basica.md). Este README
+> [`docs/documentacao_basica.md`](docs/documentacao_basica.md); para a referência
+> técnica (o que é, como usar e os dados), veja
+> [`docs/documentacao_tecnica.docx`](docs/documentacao_tecnica.docx). Este README
 > cobre instalação, execução, dados e licenças.
 
 ## O que a ferramenta faz
@@ -75,12 +77,12 @@ nmrm-caravelas/
 ├── diagnostico_zeros.py, histograma_cauda_costeira.py   # [diagnóstico]
 ├── teste_sintetico.py, teste_sintetico_correntes.py     # validam os pipelines sem dados reais
 ├── docs/                      # documentação (ver abaixo)
-├── dados_web/                 # dados leves VERSIONADOS (~5 MB) — o que o app publicado lê
+├── dados_web/                 # dados leves VERSIONADOS (~5,6 MB) — o que o app publicado lê
 └── saidas/                    # PNG, GeoTIFF, CSV gerados (NÃO versionado)
 ```
 
 **Documentos em `docs/`:** `documentacao_basica.md` (conceito e construção do
-app), `logica_da_ferramenta.md` (como a ferramenta raciocina, ponta a ponta),
+app), `documentacao_tecnica.docx` (o que é, como usar e os dados), `logica_da_ferramenta.md` (como a ferramenta raciocina, ponta a ponta),
 `validacao_mapbiomas_laudo.md` (cobertura × laudo biológico do Cassurubá),
 `diagnostico_zeros.md` (investigação dos 0,0 m do FABDEM) e as imagens de
 validação do georreferenciamento e das paleolinhas.
@@ -241,9 +243,12 @@ licença CC BY-NC-SA 4.0 (ver `dados_web/LICENSE.txt`). O código deste
 repositório adota a mesma licença (ver `LICENSE`): uso acadêmico e não
 comercial, com compartilhamento pela mesma licença.
 
-> Os PNG em `dados_web/fonte_paleolinhas/georref/` são as figuras do artigo de
-> 2003 usadas para o georreferenciamento. Antes de tornar o repositório público,
-> confirme que a licença da revista permite a redistribuição das figuras; caso
-> contrário, remova os PNG e mantenha só os `.points`.
+> Os PNG em `dados_web/fonte_paleolinhas/georref/` são as Figs. 9 a 15 de
+> Andrade et al. (2003), recortadas para o georreferenciamento. A revista
+> (*Anais da Academia Brasileira de Ciências*, acesso aberto via SciELO) declara
+> licença Creative Commons BY-NC para o conteúdo publicado até jul/2015 e BY a
+> partir de ago/2015 (<https://www.scielo.br/journal/aabc/about/>, consultado em
+> 16/11/2026). As figuras são redistribuídas aqui com atribuição e sem fim
+> comercial; os direitos seguem com os autores e a revista.
 
 Autor: Helio · Assistência: Claude.

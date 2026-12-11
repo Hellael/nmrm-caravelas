@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-08_prepara_camadas_turma.py — Projeto NMRM Caravelas
+08_prepara_camadas_turma.py — Simulador de NMRM - Caravelas (BA)
 Ecossistemas Marinhos Costeiros / UERJ-FAOC-DOB
 
 Regenera `ucs_turma.geojson` (as 3 UCs da área de trabalho da turma) a partir

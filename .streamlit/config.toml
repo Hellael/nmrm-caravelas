@@ -1,6 +1,15 @@
 [server]
 maxUploadSize = 5
 
+# Publicação: a barra de ferramentas mostra só o essencial (sem "Deploy" nem
+# opções de desenvolvedor) e o navegador de quem visita não envia estatística
+# de uso para o Streamlit.
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
 # Tema da APLICAÇÃO (v3.0, 02/10/2026). Fundo azul-marinho, cartões
 # arredondados, destaque azul para a água e dourado só nas etiquetas (este
 # último vem do CSS do 02, classe `nmrm-eyebrow`). Fonte Rubik no texto e nos

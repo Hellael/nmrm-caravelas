@@ -1,6 +1,6 @@
 # Validação qualitativa do MapBiomas Coleção 11 contra o Laudo biológico do Cassurubá
 
-**Projeto 26.09 — Simulador NMRM Caravelas** · Ecossistemas Marinhos Costeiros / UERJ-FAOC-DOB
+**Simulador de NMRM - Caravelas (BA)** · Ecossistemas Marinhos Costeiros / UERJ-FAOC-DOB
 Data: 05/09/2026 · versão da ferramenta: v1.3
 
 ## 1. O que foi comparado

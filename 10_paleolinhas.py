@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-10_paleolinhas.py — Projeto 26.09 (simulador NMRM Caravelas)
+10_paleolinhas.py — Simulador de NMRM - Caravelas (BA)
 
 Converte as PALEOLINHAS DE COSTA, digitalizadas à mão no QGIS pela turma sobre
 as figuras georreferenciadas de Andrade et al. (2003), em polígonos de TERRA
